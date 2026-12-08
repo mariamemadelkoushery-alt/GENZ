@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اعرف حقك – دليلك القانوني في مرحلة المراهقة</title>
+<meta name="claude:search" content="موقع عربي توعوي للمراهقين في مصر يعرّفهم بحقوقهم وواجباتهم والقوانين حسب السن. يكتب المستخدم عمره فيظهر دليل قانوني مبسط مع أمثلة واختبارات ومواقف من الحياة وبحث. شبيه بدليل حقوق الطفل التفاعلي."><link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#173B68;--teal:#36B8B0;--yellow:#F4B942;--bg:#F3F6FA;--card:#fff;--text:#173B68}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+nav{display:flex;flex-wrap:wrap;gap:.25rem;padding:.5rem 1rem;align-items:center;max-width:1100px;margin:auto}
+nav b{margin-inline-end:auto;font-size:1.2rem}
+nav a{color:#fff;text-decoration:none;padding:.25rem .7rem;border-radius:2rem;font-size:.9rem}
+nav a:hover,nav a.on{background:var(--teal)}
+main{max-width:1100px;margin:auto;padding:1rem}
+.hero{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;border-radius:1.5rem;padding:2rem 1.5rem;text-align:center}
+.hero h1{margin:0 0 .5rem;font-size:clamp(1.6rem,5vw,2.6rem)}
+button,.btn{font:inherit;background:var(--yellow);color:var(--navy);border:0;border-radius:2rem;padding:.5rem 1.4rem;font-weight:700;cursor:pointer;transition:transform .15s;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{transform:translateY(-2px)}
+input,textarea,select{font:inherit;padding:.5rem .8rem;border-radius:.8rem;border:2px solid #cdd8e6;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;margin:1rem 0}
+.card{background:var(--card);border-radius:1rem;padding:1rem 1.2rem;box-shadow:0 2px 8px #173b6814;border-inline-start:6px solid var(--teal);animation:in .3s}
+.card h3{margin:.2rem 0}
+.tag{background:var(--yellow);border-radius:1rem;padding:0 .7rem;font-size:.8rem;font-weight:700}
+.muted{color:#5a6f8c;font-size:.85rem}
+.ex{background:var(--bg);border-radius:.6rem;padding:.4rem .8rem;margin:.4rem 0}
+.opt{display:block;width:100%;text-align:start;margin:.3rem 0;background:#fff;border:2px solid #cdd8e6}
+.ok{background:#d6f5ee!important;border-color:var(--teal)!important}.bad{background:#fde2e2!important;border-color:#d55!important}
+.warn{background:#fff6e0;border-radius:.8rem;padding:.6rem 1rem;margin:1rem 0;font-size:.9rem}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+textarea{width:100%;min-height:300px;direction:ltr;font-family:monospace}
+
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+header{top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2036;--card:#173B68;--text:#eef3fa;--mut:#a9bbd3;--warnbg:#3a3220}}
+:root[data-theme="dark"]{--bg:#0f2036;--card:#173B68;--text:#eef3fa;--mut:#a9bbd3;--warnbg:#3a3220}
+:root{--mut:#5a6f8c;--warnbg:#fff6e0}
+.muted{color:var(--mut)!important}.warn{background:var(--warnbg)!important}.opt{background:var(--card)!important;color:var(--text)}
+.ok{color:#173B68}.bad{color:#173B68}a{color:var(--teal)}textarea,input{background:var(--card);color:var(--text)}
+</style>
+</head>
+<body>
+<header><nav id="nav"></nav></header>
+<main id="app">جارٍ التحميل…</main>
+<script>
+const $app = document.getElementById('app');
+let DB = null;
+const LABEL = {rights:'حقوقك القانونية',duties:'واجباتك القانونية',ages:'القوانين حسب السن',safety:'الحماية والأمان'};
+const PAGES = [['home','الرئيسية'],['rights','حقوقك'],['duties','واجباتك'],['ages','القوانين حسب السن'],['safety','الحماية والأمان'],['quiz','اختبر معلوماتك'],['scenarios','مواقف من الحياة'],['ask','اسأل عن القانون'],['sources','المصادر'],['admin','الإدارة']];
+
+// Safe DOM builder: text goes through textContent, so no HTML injection.
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) k.startsWith('on') ? e.addEventListener(k.slice(2), v) : e.setAttribute(k, v);
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+}
+let SEED = {"updated": "2026-12-08", "reviewNote": "المحتوى أولي ويجب مراجعته قانونيًا قبل النشر؛ عدّله من لوحة الإدارة.", "topics": [{"id": "t1", "category": "ages", "ageMin": 10, "ageMax": 17, "title": "تعريف الطفل في القانون", "summary": "القانون المصري يعتبر كل من لم يتجاوز 18 سنة ميلادية طفلًا، وله حق الرعاية والحماية.", "legalAge": "أقل من 18 سنة", "example": "طالب عمره 14 سنة يُعامل كطفل، وله حق الحماية من العنف والإهمال.", "rights": "الرعاية والتعليم والحماية", "duties": "احترام القواعد والآخرين", "source": "قانون الطفل رقم 12 لسنة 1996 وتعديلاته", "sourceUrl": "https://www.nccm.gov.eg", "updated": "2026-12-08"}, {"id": "t2", "category": "ages", "ageMin": 10, "ageMax": 12, "title": "الطفل الأقل من 12 سنة والمسؤولية الجنائية", "summary": "لا يجوز مساءلة الطفل الذي لم يبلغ 12 سنة جنائيًا، وتُتخذ معه تدابير حماية ورعاية.", "legalAge": "أقل من 12 سنة", "example": "طفل عمره 11 سنة تسبب في كسر زجاج؛ لا يُعاقب جنائيًا لكن قد يُلزم وليه بالتعويض المدني.", "rights": "عدم العقاب الجنائي وتدابير الرعاية", "duties": "الالتزام بتوجيه الأسرة والمدرسة", "source": "قانون الطفل رقم 12 لسنة 1996 وتعديلاته", "sourceUrl": "https://www.nccm.gov.eg", "updated": "2026-12-08"}, {"id": "t3", "category": "ages", "ageMin": 13, "ageMax": 17, "title": "الأحداث والمسؤولية الجنائية", "summary": "الطفل من 12 إلى أقل من 18 سنة يخضع لقواعد خاصة بالأحداث، وتختلف العقوبات والتدابير عن البالغين.", "legalAge": "من 12 إلى أقل من 18 سنة", "example": "يُحاكم الحدث أمام محكمة الطفل وبحضور مختص اجتماعي.", "rights": "محاكمة خاصة وحضور وليّه أو محامٍ", "duties": "احترام القانون وحقوق الآخرين", "source": "قانون الطفل رقم 12 لسنة 1996 وتعديلاته", "sourceUrl": "https://www.nccm.gov.eg", "updated": "2026-12-08"}, {"id": "t4", "category": "ages", "ageMin": 15, "ageMax": 17, "title": "عمل الأطفال", "summary": "لا يجوز تشغيل الطفل قبل 15 سنة، وهناك ضوابط لساعات العمل والأعمال الخطرة، وتوجد أحكام خاصة للتدريب المهني.", "legalAge": "15 سنة (مع استثناءات للتدريب)", "example": "مراهق عمره 16 سنة يريد العمل صيفًا: لا بد من التزام ضوابط الساعات والراحة وعدم الأعمال الخطرة.", "rights": "بيئة عمل آمنة وأجر عادل", "duties": "الالتزام بتعليمات العمل", "source": "قانون الطفل وقانون العمل رقم 14 لسنة 2025", "sourceUrl": "https://www.nccm.gov.eg", "updated": "2026-12-08"}, {"id": "t5", "category": "ages", "ageMin": 16, "ageMax": 21, "title": "بطاقة الرقم القومي", "summary": "يلزم استخراج بطاقة الرقم القومي عند بلوغ 16 سنة.", "legalAge": "16 سنة", "example": "طالب أتم 16 سنة يستخرج بطاقة الرقم القومي من مكتب السجل المدني.", "rights": "إثبات الشخصية", "duties": "استخراج البطاقة وتحديثها", "source": "قانون الأحوال المدنية رقم 143 لسنة 1994", "sourceUrl": "https://www.egypt.gov.eg", "updated": "2026-12-08"}, {"id": "t6", "category": "ages", "ageMin": 18, "ageMax": 21, "title": "الحقوق السياسية", "summary": "يحق التصويت في الانتخابات والاستفتاءات لمن بلغ 18 سنة بشرط القيد في قاعدة بيانات الناخبين.", "legalAge": "18 سنة", "example": "شاب أتم 18 سنة يتأكد من قيده كناخب من الهيئة الوطنية للانتخابات.", "rights": "التصويت", "duties": "احترام النتائج والنظام", "source": "الدستور وقانون مباشرة الحقوق السياسية", "sourceUrl": "https://www.elections.eg", "updated": "2026-12-08"}, {"id": "t7", "category": "ages", "ageMin": 18, "ageMax": 21, "title": "سن الرشد المدني", "summary": "سن الرشد في القانون المدني 21 سنة ميلادية، وتتحقق به الأهلية الكاملة لإبرام معظم العقود والتصرفات.", "legalAge": "21 سنة", "example": "شاب عمره 19 سنة قد تحتاج بعض عقوده إلى استكمال أهلية أو موافقة حسب نوع التصرف.", "rights": "أهلية التعاقد الكاملة", "duties": "تحمل نتائج التصرفات", "source": "القانون المدني المصري", "sourceUrl": "https://www.egypt.gov.eg", "updated": "2026-12-08"}, {"id": "r1", "category": "rights", "ageMin": 10, "ageMax": 21, "title": "الحق في التعليم", "summary": "التعليم حق مكفول للجميع، والتعليم الأساسي إلزامي.", "legalAge": "", "example": "لا يجوز حرمان طالب من التعليم بسبب ظروف أسرته.", "rights": "التعليم", "duties": "الالتزام بالدراسة", "source": "الدستور المصري", "sourceUrl": "https://www.egypt.gov.eg", "updated": "2026-12-08"}, {"id": "r2", "category": "rights", "ageMin": 10, "ageMax": 21, "title": "الحق في الحماية من العنف", "summary": "للطفل الحق في الحماية من العنف والإساءة والإهمال في البيت والمدرسة والشارع.", "legalAge": "", "example": "إذا تعرضت للضرب المؤذي فاطلب مساعدة شخص بالغ تثق به، أو اتصل بخط نجدة الطفل 16000.", "rights": "الحماية والإبلاغ", "duties": "عدم إيذاء الآخرين", "source": "قانون الطفل", "sourceUrl": "https://www.nccm.gov.eg", "updated": "2026-12-08"}, {"id": "d1", "category": "duties", "ageMin": 10, "ageMax": 21, "title": "احترام القانون وحقوق الآخرين", "summary": "لكل شخص حقوق، ولكل حق احترام حقوق الآخرين: السلامة والخصوصية والممتلكات.", "legalAge": "", "example": "تصوير زميل ونشر الصورة دون إذنه قد يعرّضك للمساءلة.", "rights": "", "duties": "احترام الغير", "source": "قانون العقوبات", "sourceUrl": "https://www.egypt.gov.eg", "updated": "2026-12-08"}, {"id": "s1", "category": "safety", "ageMin": 10, "ageMax": 21, "title": "الابتزاز الإلكتروني", "summary": "تهديد شخص بنشر صور أو معلومات لإجباره على شيء جريمة. لا تدفع ولا تستجب، واحتفظ بالأدلة وأخبر شخصًا بالغًا موثوقًا.", "legalAge": "", "example": "شخص يهددك بنشر صورك: خذ لقطات شاشة، لا تحذف المحادثة، وأبلغ أهلك وخط نجدة الطفل 16000.", "rights": "الحماية والإبلاغ", "duties": "عدم تداول صور الآخرين", "source": "قانون مكافحة جرائم تقنية المعلومات رقم 175 لسنة 2018", "sourceUrl": "https://www.egypt.gov.eg", "updated": "2026-12-08"}, {"id": "s2", "category": "safety", "ageMin": 10, "ageMax": 21, "title": "التنمر والتحرش", "summary": "التنمر والتحرش مرفوضان. أبلغ إدارة المدرسة وأسرتك، ويمكنك الاتصال بخط نجدة الطفل 16000.", "legalAge": "", "example": "زميل يسخر منك باستمرار: وثّق ما حدث وأخبر مشرفًا أو أحد والديك.", "rights": "الحماية وعدم التمييز", "duties": "عدم التنمر على الآخرين", "source": "قانون العقوبات وقانون الطفل", "sourceUrl": "https://www.nccm.gov.eg", "updated": "2026-12-08"}], "quizzes": [{"id": "q1", "question": "ما سن الطفل في القانون المصري؟", "options": ["أقل من 15", "أقل من 18", "أقل من 21"], "answer": 1, "explain": "الطفل هو من لم يتجاوز 18 سنة ميلادية."}, {"id": "q2", "question": "صح أم خطأ: إذا هددك شخص بنشر صورك فعليك دفع المال له.", "options": ["صح", "خطأ"], "answer": 1, "explain": "لا تدفع؛ احتفظ بالأدلة وأبلغ بالغًا موثوقًا أو خط 16000."}, {"id": "q3", "question": "في أي سن يلزم استخراج بطاقة الرقم القومي؟", "options": ["14", "16", "18"], "answer": 1, "explain": "عند بلوغ 16 سنة."}], "scenarios": [{"id": "c1", "title": "طالب يتعرض للتنمر", "story": "زميلك يسخر منك أمام الفصل كل يوم. ماذا تفعل؟", "steps": ["وثّق ما يحدث بالتواريخ", "أخبر المشرف الاجتماعي أو والديك", "اتصل بخط نجدة الطفل 16000 إن استمر"]}, {"id": "c2", "title": "تهديد بنشر الصور", "story": "شخص على الإنترنت يهددك بنشر صورك.", "steps": ["لا تدفع ولا ترد بتهديد", "خذ لقطات شاشة واحتفظ بالمحادثة", "أخبر أهلك وأبلغ الجهات المختصة"]}], "sources": [{"name": "المجلس القومي للطفولة والأمومة (خط نجدة الطفل 16000)", "url": "https://www.nccm.gov.eg"}, {"name": "البوابة الرسمية للحكومة المصرية", "url": "https://www.egypt.gov.eg"}, {"name": "الهيئة الوطنية للانتخابات", "url": "https://www.elections.eg"}]};
+const api = async (p, o) => {
+  if (p === '/api/content') return structuredClone(SEED);
+  if (p === '/api/ask') {
+    const q = JSON.parse(o.body).question || '';
+    if (q.trim().length < 3 || q.length > 300) throw new Error('اكتب سؤالًا من 3 إلى 300 حرف');
+    const w = q.toLowerCase().split(/\s+/).filter(x => x.length > 2);
+    const r = SEED.topics.map(t => { const hay = [t.title, t.summary, t.example].join(' ').toLowerCase(); return {t, s: w.reduce((a, x) => a + (hay.includes(x) ? 1 : 0), 0)}; })
+      .filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 3).map(x => x.t);
+    return {results: r};
+  }
+  if (p === '/api/admin/content') {
+    const c = JSON.parse(o.body);
+    for (const k of ['topics','quizzes','scenarios','sources']) if (!Array.isArray(c[k])) throw new Error('الحقل ' + k + ' مطلوب (قائمة)');
+    c.updated = new Date().toISOString().slice(0, 10); SEED = c; return {ok: true};
+  }
+  throw new Error('غير موجود');
+};
+const safeUrl = u => /^https?:\/\//.test(u) ? u : '#';
+const disclaimer = () => h('div', {class:'warn'}, '⚠️ هذا الموقع يقدم معلومات توعوية عامة ولا يمثل استشارة قانونية. آخر تحديث: ', DB.updated, ' — ', DB.reviewNote);
+
+function topicCard(t) {
+  return h('div', {class:'card'},
+    h('h3', {}, t.title), t.legalAge && h('span', {class:'tag'}, 'السن: ' + t.legalAge),
+    h('p', {}, t.summary),
+    t.example && h('div', {class:'ex'}, '💡 مثال: ' + t.example),
+    t.rights && h('div', {}, '✅ ما لك: ' + t.rights), t.duties && h('div', {}, '📌 ما عليك: ' + t.duties),
+    h('div', {class:'muted'}, 'المصدر: ', h('a', {href:safeUrl(t.sourceUrl), target:'_blank', rel:'noopener'}, t.source), ' · تحديث: ' + t.updated));
+}
+const listPage = cat => [h('h2', {}, LABEL[cat]), h('div', {class:'grid'}, DB.topics.filter(t => t.category === cat).map(topicCard))];
+
+function quizBlock(items) {
+  let score = 0, done = 0;
+  const result = h('h3', {});
+  return h('div', {}, items.map(q => {
+    const box = h('div', {class:'card'}, h('h3', {}, q.question));
+    const exp = h('div', {class:'ex', style:'display:none'}, q.explain);
+    q.options.forEach((o, i) => { const b = h('button', {class:'opt'}, o);
+      b.onclick = () => { if (box.dataset.d) return; box.dataset.d = 1; done++;
+        const right = i === q.answer; if (right) score++;
+        b.classList.add(right ? 'ok' : 'bad'); exp.style.display = 'block';
+        if (done === items.length) result.textContent = `نتيجتك: ${score} من ${items.length}`; };
+      box.append(b); });
+    box.append(exp); return box; }), result);
+}
+
+const views = {
+  home() {
+    const inp = h('input', {type:'number', min:'10', max:'21', placeholder:'عمرك (10–21)', 'aria-label':'عمرك'});
+    const go = () => { const a = +inp.value; if (a >= 10 && a <= 21) location.hash = '#guide/' + a; else inp.setCustomValidity('أدخل عمرًا بين 10 و21'), inp.reportValidity(); };
+    inp.oninput = () => inp.setCustomValidity('');
+    return [h('div', {class:'hero'}, h('h1', {}, 'القانون بيحميك.. اعرف حقوقك'),
+      h('p', {}, 'اكتب عمرك ويظهر لك دليلك القانوني المبسط: ما لك وما عليك، مع أمثلة واختبار قصير.'),
+      inp, ' ', h('button', {onclick:go}, 'ابدأ رحلة التعلم')),
+      h('div', {class:'grid'}, [[10,12],[13,15],[16,17],[18,21]].map(([a,b]) => h('div', {class:'card'}, h('h3', {}, `من ${a} إلى ${b} سنة`), h('a', {class:'btn', href:'#guide/' + a}, 'اعرض دليلي')))),
+      disclaimer()];
+  },
+  guide(age) {
+    age = +age;
+    const ts = DB.topics.filter(t => t.category === 'ages' && age >= t.ageMin && age <= t.ageMax);
+    const others = DB.topics.filter(t => t.category !== 'ages' && age >= t.ageMin && age <= t.ageMax);
+    return [h('h2', {}, `دليلك القانوني في سن ${age}`),
+      ts.length ? h('div', {class:'grid'}, ts.map(topicCard)) : h('p', {}, 'لا توجد موضوعات لهذا السن بعد.'),
+      h('h3', {}, 'حقوق وأمان تهمك'), h('div', {class:'grid'}, others.map(topicCard)),
+      h('h3', {}, 'اختبار سريع'), quizBlock(DB.quizzes), disclaimer()];
+  },
+  rights: () => listPage('rights'), duties: () => listPage('duties'), ages: () => listPage('ages'), safety: () => listPage('safety'),
+  quiz: () => [h('h2', {}, 'اختبر معلوماتك'), quizBlock(DB.quizzes)],
+  scenarios: () => [h('h2', {}, 'مواقف من الحياة'), h('div', {class:'grid'}, DB.scenarios.map(s =>
+    h('div', {class:'card'}, h('h3', {}, s.title), h('p', {}, s.story), h('ol', {}, s.steps.map(x => h('li', {}, x))))))],
+  ask() {
+    const q = h('input', {placeholder:'اكتب سؤالك…', maxlength:'300', style:'width:min(100%,500px)'});
+    const out = h('div', {class:'grid'});
+    const run = async () => { out.replaceChildren(); try {
+      const r = await api('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({question:q.value})});
+      out.append(...(r.results.length ? r.results.map(topicCard) : [h('p', {}, 'لم أجد إجابة مباشرة. راجع صفحة المصادر أو استشر محاميًا أو اتصل بخط نجدة الطفل 16000.')]));
+    } catch (e) { out.append(h('p', {}, e.message)); } };
+    q.onkeydown = e => e.key === 'Enter' && run();
+    return [h('h2', {}, 'اسأل عن القانون'), q, ' ', h('button', {onclick:run}, 'بحث'), out, disclaimer()];
+  },
+  sources: () => [h('h2', {}, 'المصادر القانونية'), h('ul', {}, DB.sources.map(s => h('li', {}, h('a', {href:safeUrl(s.url), target:'_blank', rel:'noopener'}, s.name))))],
+  admin() {
+    
+    const ta = h('textarea', {}, JSON.stringify(DB, null, 1)); const msg = h('p', {});
+    const save = async () => { try { const c = JSON.parse(ta.value);
+      await api('/api/admin/content', {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(c)});
+      msg.textContent = '✅ تم الحفظ'; DB = await api('/api/content'); } catch (e) { msg.textContent = '❌ ' + e.message; } };
+    return [h('h2', {}, 'لوحة الإدارة'), h('p', {class:'muted'}, 'نسخة العرض: التعديل هنا يبقى في هذه الجلسة فقط. في المشروع الكامل يُحفظ على الخادم برمز إدارة.'), h('button', {onclick:save}, 'حفظ'), msg, ta];
+  }
+};
+
+function render() {
+  const [name, arg] = (location.hash.slice(1) || 'home').split('/');
+  document.getElementById('nav').replaceChildren(h('b', {}, '⚖️ اعرف حقك'), ...PAGES.map(([k, l]) => h('a', {href:'#' + k, class: k === name ? 'on' : ''}, l)));
+  if (!DB) return;
+  $app.replaceChildren(...[(views[name] || views.home)(arg)].flat());
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', render);
+api('/api/content').then(d => { DB = d; render(); }).catch(() => { $app.textContent = 'تعذر تحميل المحتوى. أعد تحميل الصفحة.'; });
+</script>
+</body>
+</html>
